@@ -3,10 +3,12 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+  "bin": {
+    "caching-proxy": "./src/cli.js"
+  },
   "scripts": {
-    "dev": "nodemon src/server.js",
-    "start": "node src/server.js"
-},
+    "start": "node src/cli.js"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",

@@ -2,20 +2,19 @@ import dotenv from 'dotenv'
 dotenv.config()
 import express from 'express'
 import { connectRedis } from '../config/redis.js'
-import { proxyRequest } from './proxy.js'
-let PORT = process?.env?.PORT
+import { proxyRequest } from './proxy.js' 
 let app = express()
 app.use(express.json())
 
-const startServer = async () => {
+export const startServer = async (port , origin) => {
     try {
         // Connect Redis before starting the server
         await connectRedis();
 
-        app.use('/api', proxyRequest);
+        app.use('/api', proxyRequest(origin));
 
-        app.listen(PORT, () => {
-            console.log(`Server running on port ${PORT}`);
+        app.listen(port, () => {
+            console.log(`Server running on port ${port}`);
         });
 
     } catch (error) {
@@ -23,5 +22,3 @@ const startServer = async () => {
         process.exit(1);
     }
 }
-
-startServer()

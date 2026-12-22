@@ -4,7 +4,7 @@
 import { redisClient } from "../config/redis.js";
 
 
-const DEFAULT_TTL = 1 * 1000; // 30 seconds
+const DEFAULT_TTL = 1 * 10; // 30 seconds
 
 
 export async function getCache(key) {
@@ -28,7 +28,10 @@ export async function setCache(key, value, ttl = DEFAULT_TTL) {
             key,
             JSON.stringify(value),
             {
-                EX: ttl
+                expiration: {
+                    type: "EX",
+                    value: ttl
+                }
             }
         );
         return true;
@@ -51,3 +54,14 @@ export async function deleteCache(key) {
         return false;
     }
 };
+
+export async function clearCache() {
+    try {
+        console.log("clearing the cache")
+        await redisClient.flushDb();
+        return true;
+    } catch (error) {
+        console.log("Error while clearing the cache: ", error?.message)
+        return false;
+    }
+}
